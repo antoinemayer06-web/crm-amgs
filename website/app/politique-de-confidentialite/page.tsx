@@ -105,14 +105,16 @@ export default function PolitiqueConfidentialitePage() {
               </div>
               <div>
                 <p className="font-semibold text-foreground/90">
-                  Email direct (contact@amgrowthsolutions.fr)
+                  Formulaire de contact et email direct
+                  (contact@amgrowthsolutions.fr)
                 </p>
                 <p className="mt-1">
-                  Si vous nous écrivez directement, les informations
-                  transmises (nom, email, contenu du message) sont
-                  conservées le temps nécessaire au traitement de votre
-                  demande. Base légale : votre démarche volontaire /
-                  intérêt légitime à vous répondre.
+                  Si vous utilisez le formulaire de contact ou nous
+                  écrivez directement, les informations transmises (nom,
+                  email, téléphone optionnel, contenu du message) sont
+                  envoyées par email et conservées le temps nécessaire au
+                  traitement de votre demande. Base légale : votre
+                  démarche volontaire / intérêt légitime à vous répondre.
                 </p>
               </div>
               <div>

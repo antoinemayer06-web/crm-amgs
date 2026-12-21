@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 // Nécessite RESEND_API_KEY et CONTACT_TO_EMAIL (+ optionnellement
 // CONTACT_FROM_EMAIL) en variables d'environnement — voir .env.example.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
 interface ContactBody {
   name?: string;
@@ -15,6 +17,11 @@ interface ContactBody {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (isRateLimited(`contact:${ip}`, RATE_LIMIT)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
   let body: ContactBody;
   try {
     body = await request.json();
