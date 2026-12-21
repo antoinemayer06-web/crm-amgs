@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isLikelyBot } from "@/lib/bot-detect";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 // Relaie côté serveur les événements de suivi (page_view, clics
@@ -32,6 +33,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 200 });
   }
 
+  // Trafic robot identifié au User-Agent : jamais relayé au CRM, pour ne
+  // pas polluer les statistiques de fréquentation.
+  if (isLikelyBot(request.headers.get("user-agent"))) {
+    return NextResponse.json({ ok: true, skipped: "bot" }, { status: 200 });
+  }
+
   let body: TrackBody;
   try {
     body = await request.json();
@@ -55,11 +62,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "missing_config" }, { status: 200 });
   }
 
+  // Pays/région déduits par Vercel au niveau de son réseau de périphérie
+  // (en-têtes automatiques, aucun IP conservé ni service tiers) — reste
+  // cohérent avec une mesure d'audience anonyme (voir politique de
+  // confidentialité). Absents en local/hors Vercel : dégradé à null.
+  const country = request.headers.get("x-vercel-ip-country");
+  const region = request.headers.get("x-vercel-ip-country-region");
+
   try {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": apiKey },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, country, region }),
     });
     if (!res.ok) {
       const text = await res.text();

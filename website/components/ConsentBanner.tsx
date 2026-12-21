@@ -34,9 +34,11 @@ export default function ConsentBanner() {
         >
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 sm:flex-row sm:justify-between">
             <p className="text-center text-sm leading-relaxed text-muted sm:text-left">
-              Nous utilisons une mesure d&apos;audience anonyme pour
-              comprendre comment ce site est utilisé. Rien n&apos;est
-              envoyé sans votre accord.{" "}
+              Nous mesurons le trafic de ce site pour comprendre quelles
+              pages intéressent nos visiteurs — jamais pour revendre vos
+              données, qui ne sont partagées avec personne d&apos;autre.
+              Si vous refusez, votre navigation sur le site reste
+              exactement la même.{" "}
               <Link
                 href="/politique-de-confidentialite"
                 className="underline underline-offset-2 hover:text-primary-dark"

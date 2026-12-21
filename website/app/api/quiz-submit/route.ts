@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isLikelyBot } from "@/lib/bot-detect";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -67,6 +68,13 @@ export async function POST(request: Request) {
     body.reponses.map((r) => [r.question, r.answer])
   );
 
+  // Pays/région déduits par Vercel (aucune IP conservée) + indicateur de
+  // trafic robot (User-Agent) — jamais bloquant ici pour ne pas risquer
+  // de perdre un vrai lead, juste un signal que le CRM peut filtrer.
+  const country = request.headers.get("x-vercel-ip-country");
+  const region = request.headers.get("x-vercel-ip-country-region");
+  const isBot = isLikelyBot(request.headers.get("user-agent"));
+
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -80,6 +88,9 @@ export async function POST(request: Request) {
         telephone: body.telephone?.trim() || null,
         reponses,
         score: typeof body.score === "number" ? body.score : null,
+        country,
+        region,
+        is_bot: isBot,
       }),
     });
 

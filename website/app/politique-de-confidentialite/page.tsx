@@ -82,17 +82,25 @@ export default function PolitiqueConfidentialitePage() {
                   Mesure d&apos;audience anonyme (toutes les pages)
                 </p>
                 <p className="mt-1">
-                  Pages visitées et clics sur les boutons de contact
-                  (Calendly, email, LinkedIn, WhatsApp), associés à un
-                  identifiant aléatoire stocké dans votre navigateur (pas
-                  de nom, pas d&apos;email, pas d&apos;adresse IP
-                  conservée). Finalité : comprendre quelles pages
-                  intéressent les visiteurs. Base légale : votre
-                  consentement, demandé via le bandeau affiché à votre
-                  première visite — rien n&apos;est envoyé tant que vous
-                  n&apos;avez pas cliqué sur &laquo;&nbsp;Accepter&nbsp;&raquo;,
-                  et vous pouvez refuser sans que cela limite l&apos;accès
-                  au site. Conservation : 13 mois.
+                  Pages visitées, clics sur les boutons de contact
+                  (Calendly, email, LinkedIn, WhatsApp) et pays/région
+                  (déduits automatiquement par notre hébergeur, jamais
+                  votre adresse IP elle-même, qui n&apos;est pas
+                  conservée), associés à un identifiant aléatoire stocké
+                  dans votre navigateur — jamais votre nom, votre email,
+                  ni aucune information permettant de vous identifier
+                  personnellement. Ces données ne sont ni revendues ni
+                  partagées avec un tiers : elles servent uniquement à
+                  notre propre analyse de trafic. Finalité : comprendre
+                  quelles pages intéressent les visiteurs. Base légale :
+                  votre consentement, demandé via le bandeau affiché à
+                  votre première visite — rien n&apos;est envoyé tant que
+                  vous n&apos;avez pas cliqué sur
+                  &laquo;&nbsp;Accepter&nbsp;&raquo;, et si vous refusez,
+                  votre navigation sur le site reste exactement la même.
+                  Conservation : 13 mois. Le trafic automatisé
+                  (robots, outils de scan) est identifié séparément et
+                  exclu de ces statistiques.
                 </p>
               </div>
               <div>

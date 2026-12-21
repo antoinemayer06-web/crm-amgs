@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     return json({ success: false, error: 'JSON invalide' }, 400)
   }
 
-  const { type, page, session_id: sessionId } = body ?? {}
+  const { type, page, session_id: sessionId, country, region, is_bot: isBot } = body ?? {}
 
   if (typeof type !== 'string' || !TYPES_VALIDES.includes(type)) {
     return json(
@@ -66,6 +66,18 @@ Deno.serve(async (req) => {
   if (sessionId !== undefined && sessionId !== null && typeof sessionId !== 'string') {
     return json({ success: false, error: 'session_id doit être une chaîne de caractères' }, 400)
   }
+  // country/region : déduits par Vercel (en-têtes géo de son réseau de
+  // périphérie), jamais d'IP transmise ni conservée. is_bot : détection
+  // au User-Agent côté site, aucune empreinte avancée.
+  if (country !== undefined && country !== null && typeof country !== 'string') {
+    return json({ success: false, error: 'country doit être une chaîne de caractères' }, 400)
+  }
+  if (region !== undefined && region !== null && typeof region !== 'string') {
+    return json({ success: false, error: 'region doit être une chaîne de caractères' }, 400)
+  }
+  if (isBot !== undefined && typeof isBot !== 'boolean') {
+    return json({ success: false, error: 'is_bot doit être un booléen' }, 400)
+  }
 
   const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY)
 
@@ -76,6 +88,9 @@ Deno.serve(async (req) => {
       type,
       page: page || null,
       session_id: sessionId || null,
+      country: country || null,
+      region: region || null,
+      is_bot: isBot ?? false,
     })
     .select('id')
     .single()

@@ -72,7 +72,7 @@ function validatePayload(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return 'Corps de requête invalide (objet JSON attendu)'
   }
-  const { nom, email, telephone, reponses, score } = body
+  const { nom, email, telephone, reponses, score, country, region, is_bot: isBot } = body
   if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
     return 'email invalide ou manquant'
   }
@@ -87,6 +87,17 @@ function validatePayload(body) {
   }
   if (score !== undefined && score !== null && typeof score !== 'number') {
     return 'score doit être un nombre'
+  }
+  // country/region : déduits par Vercel (en-têtes géo), jamais d'IP
+  // transmise ni conservée. is_bot : détection au User-Agent côté site.
+  if (country !== undefined && country !== null && typeof country !== 'string') {
+    return 'country doit être une chaîne de caractères'
+  }
+  if (region !== undefined && region !== null && typeof region !== 'string') {
+    return 'region doit être une chaîne de caractères'
+  }
+  if (isBot !== undefined && typeof isBot !== 'boolean') {
+    return 'is_bot doit être un booléen'
   }
   return null
 }
@@ -217,7 +228,7 @@ Deno.serve(async (req) => {
     return json({ success: false, error: validationError }, 400)
   }
 
-  const { nom, email, telephone, reponses, score } = body
+  const { nom, email, telephone, reponses, score, country, region, is_bot: isBot } = body
   const emailNormalise = email.trim().toLowerCase()
   const reponsesCanonique = JSON.stringify(canonicalize(reponses))
 
@@ -265,6 +276,9 @@ Deno.serve(async (req) => {
       reponses,
       score: score ?? null,
       statut: 'Nouveau',
+      country: country || null,
+      region: region || null,
+      is_bot: isBot ?? false,
     })
     .select()
     .single()
