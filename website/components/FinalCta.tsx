@@ -1,14 +1,14 @@
 "use client";
 
-import Script from "next/script";
 import { motion } from "framer-motion";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp } from "@/lib/animations";
 import { CALENDLY_URL } from "@/lib/links";
 import { trackEvent } from "@/lib/track";
 
-// Widget Calendly natif directement dans le CTA final, en thème sombre
-// pour rester raccord avec le fond violet foncé de la section — plus de
-// simple bouton qui renvoie ailleurs, on réserve sur place.
+// Widget Calendly dans le CTA final, en thème sombre pour rester raccord
+// avec le fond violet foncé de la section — chargé seulement au clic
+// (voir CalendlyEmbed), pas à l'ouverture de la home.
 export default function FinalCta() {
   return (
     <section className="bg-ink py-20 sm:py-24">
@@ -36,11 +36,7 @@ export default function FinalCta() {
           viewport={{ once: true, amount: 0.1 }}
           className="mt-10 overflow-hidden rounded-2xl border border-white/10"
         >
-          <div
-            className="calendly-inline-widget"
-            data-url={`${CALENDLY_URL}?hide_gdpr_banner=1&background_color=17122b&text_color=ffffff&primary_color=6f5bc9`}
-            style={{ minWidth: "280px", height: "650px" }}
-          />
+          <CalendlyEmbed height="650px" />
         </motion.div>
 
         <a
@@ -53,11 +49,6 @@ export default function FinalCta() {
           Le calendrier ne s&apos;affiche pas ? Ouvrir la prise de rendez-vous
         </a>
       </div>
-
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-      />
     </section>
   );
 }

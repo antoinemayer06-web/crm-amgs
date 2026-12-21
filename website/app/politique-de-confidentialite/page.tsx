@@ -7,9 +7,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Politique de confidentialité",
   description:
-    "Quelles données sont collectées sur amgrowthsolutions.fr et comment elles sont utilisées, conformément au RGPD.",
+    "Quelles données sont collectées sur amgrowthsolutions.fr, pourquoi, combien de temps, et vos droits — conformément au RGPD.",
   path: "/politique-de-confidentialite",
 });
+
+const LAST_UPDATED = "21 décembre 2026";
 
 export default function PolitiqueConfidentialitePage() {
   return (
@@ -29,9 +31,12 @@ export default function PolitiqueConfidentialitePage() {
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 space-y-10">
           <p className="text-base leading-relaxed text-muted">
             Cette page explique quelles données sont collectées lors de
-            votre visite sur amgrowthsolutions.fr et comment elles sont
-            utilisées, conformément au Règlement Général sur la Protection
-            des Données (RGPD).
+            votre visite sur amgrowthsolutions.fr, pourquoi, combien de
+            temps elles sont conservées et quels sont vos droits,
+            conformément au Règlement Général sur la Protection des
+            Données (RGPD).
+            <br />
+            Dernière mise à jour : {LAST_UPDATED}.
           </p>
 
           <div>
@@ -39,7 +44,7 @@ export default function PolitiqueConfidentialitePage() {
               Responsable du traitement
             </h2>
             <div className="mt-4 space-y-1 text-base leading-relaxed text-muted">
-              <p>Antoine MAYER, AM Growth Solutions</p>
+              <p>Antoine MAYER, AM Growth Solutions (micro-entreprise)</p>
               <p>
                 <a
                   href="mailto:antoine.mayer@amgrowthsolutions.fr"
@@ -53,71 +58,132 @@ export default function PolitiqueConfidentialitePage() {
 
           <div>
             <h2 className="font-heading text-xl font-bold text-foreground">
-              Données collectées
+              Données collectées, finalités et bases légales
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              La prise de contact s&apos;effectue via plusieurs canaux, dont
-              certains impliquent des services tiers :
-            </p>
-            <ul className="mt-4 space-y-3 text-base leading-relaxed text-muted">
-              <li>
-                <span className="font-semibold text-foreground/90">
-                  Calendly
-                </span>{" "}
-                (prise de rendez-vous, widget intégré directement sur le
-                site) : ce service peut déposer des cookies techniques
-                nécessaires à son fonctionnement. Calendly dispose de sa
-                propre politique de confidentialité, consultable sur{" "}
-                <a
-                  href="https://calendly.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary underline underline-offset-2"
-                >
-                  calendly.com/privacy
-                </a>
-                .
-              </li>
-              <li>
-                <span className="font-semibold text-foreground/90">
-                  WhatsApp
-                </span>{" "}
-                (contact direct) : en cliquant sur le bouton WhatsApp, vous
-                êtes redirigé vers l&apos;application WhatsApp pour échanger
-                directement avec Antoine Mayer. WhatsApp (Meta) dispose de sa
-                propre politique de confidentialité.
-              </li>
-              <li>
-                <span className="font-semibold text-foreground/90">
-                  LinkedIn
-                </span>{" "}
-                : le lien vers le profil LinkedIn vous redirige vers la
-                plateforme LinkedIn, soumise à sa propre politique de
-                confidentialité.
-              </li>
-              <li>
-                <span className="font-semibold text-foreground/90">
-                  Email
-                </span>{" "}
-                (contact@amgrowthsolutions.fr) : si vous nous contactez par
-                email, les informations transmises (nom, email, contenu du
-                message) sont conservées le temps nécessaire au traitement de
-                votre demande et ne sont jamais transmises à des tiers ni
-                utilisées à des fins commerciales sans votre consentement.
-              </li>
-            </ul>
+            <div className="mt-4 space-y-5 text-base leading-relaxed text-muted">
+              <div>
+                <p className="font-semibold text-foreground/90">
+                  Formulaire de diagnostic (/diagnostic)
+                </p>
+                <p className="mt-1">
+                  Nom, email, téléphone (optionnel) et vos réponses au
+                  quiz, transmis uniquement après avoir cliqué sur
+                  &laquo;&nbsp;Consulter mon diagnostic&nbsp;&raquo;.
+                  Finalité : vous envoyer votre diagnostic personnalisé et
+                  vous recontacter si vous le souhaitez. Base légale :
+                  votre consentement, donné en soumettant le formulaire.
+                  Conservation : 3 ans à compter du dernier contact, sauf
+                  démarche commerciale conclue par un contrat (durée
+                  légale propre au contrat).
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground/90">
+                  Mesure d&apos;audience anonyme (toutes les pages)
+                </p>
+                <p className="mt-1">
+                  Pages visitées et clics sur les boutons de contact
+                  (Calendly, email, LinkedIn, WhatsApp), associés à un
+                  identifiant aléatoire stocké dans votre navigateur (pas
+                  de nom, pas d&apos;email, pas d&apos;adresse IP
+                  conservée). Finalité : comprendre quelles pages
+                  intéressent les visiteurs. Base légale : votre
+                  consentement, demandé via le bandeau affiché à votre
+                  première visite — rien n&apos;est envoyé tant que vous
+                  n&apos;avez pas cliqué sur &laquo;&nbsp;Accepter&nbsp;&raquo;,
+                  et vous pouvez refuser sans que cela limite l&apos;accès
+                  au site. Conservation : 13 mois.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground/90">
+                  Email direct (contact@amgrowthsolutions.fr)
+                </p>
+                <p className="mt-1">
+                  Si vous nous écrivez directement, les informations
+                  transmises (nom, email, contenu du message) sont
+                  conservées le temps nécessaire au traitement de votre
+                  demande. Base légale : votre démarche volontaire /
+                  intérêt légitime à vous répondre.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground/90">
+                  Calendly (prise de rendez-vous)
+                </p>
+                <p className="mt-1">
+                  Le calendrier ne se charge que si vous cliquez sur
+                  &laquo;&nbsp;Réserver un créneau&nbsp;&raquo; — rien
+                  n&apos;est chargé depuis Calendly avant ce clic. Une
+                  fois activé, Calendly peut déposer ses propres cookies
+                  techniques et traite les informations que vous lui
+                  transmettez (nom, email, créneau choisi) selon sa
+                  propre politique, consultable sur{" "}
+                  <a
+                    href="https://calendly.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-primary underline underline-offset-2"
+                  >
+                    calendly.com/privacy
+                  </a>
+                  .
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground/90">
+                  WhatsApp et LinkedIn
+                </p>
+                <p className="mt-1">
+                  Ces boutons vous redirigent vers WhatsApp (Meta) ou
+                  LinkedIn, chacun soumis à sa propre politique de
+                  confidentialité — aucune donnée n&apos;est échangée
+                  avec ces plateformes avant que vous ne cliquiez.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div>
             <h2 className="font-heading text-xl font-bold text-foreground">
-              Cookies
+              Sous-traitants
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Ce site n&apos;utilise aucun cookie de mesure d&apos;audience
-              ou publicitaire pour son propre compte. Le widget de prise de
-              rendez-vous intégré (Calendly) peut déposer ses propres
-              cookies techniques, gérés selon la politique de
-              confidentialité de Calendly.
+              Les données du formulaire de diagnostic et de la mesure
+              d&apos;audience sont hébergées par{" "}
+              <span className="font-semibold text-foreground/90">
+                Supabase
+              </span>{" "}
+              (base de données du CRM interne). L&apos;hébergement du
+              site est assuré par{" "}
+              <span className="font-semibold text-foreground/90">
+                Vercel Inc.
+              </span>{" "}
+              (voir les{" "}
+              <a
+                href="/mentions-legales"
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                mentions légales
+              </a>
+              ). Aucune donnée n&apos;est vendue ni transmise à des tiers à
+              des fins publicitaires.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xl font-bold text-foreground">
+              Cookies et traceurs
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Ce site ne dépose aucun cookie ou identifiant de mesure
+              d&apos;audience avant votre accord explicite (bandeau de
+              consentement). Si vous acceptez, un identifiant aléatoire
+              est stocké dans votre navigateur (stockage local, pas un
+              cookie classique) pour éviter de vous recompter à chaque
+              page. Le widget Calendly, une fois activé à votre demande,
+              peut déposer ses propres cookies techniques, gérés selon sa
+              politique de confidentialité.
             </p>
           </div>
 
@@ -127,13 +193,25 @@ export default function PolitiqueConfidentialitePage() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Conformément au RGPD, vous disposez d&apos;un droit
-              d&apos;accès, de rectification et de suppression des données
-              vous concernant. Pour exercer ce droit, contactez{" "}
+              d&apos;accès, de rectification, d&apos;effacement, de
+              limitation et d&apos;opposition concernant les données vous
+              concernant. Pour exercer ces droits, contactez{" "}
               <a
                 href="mailto:antoine.mayer@amgrowthsolutions.fr"
                 className="font-semibold text-primary underline underline-offset-2"
               >
                 antoine.mayer@amgrowthsolutions.fr
+              </a>
+              . Si vous estimez, après nous avoir contactés, que vos
+              droits ne sont pas respectés, vous pouvez introduire une
+              réclamation auprès de la{" "}
+              <a
+                href="https://www.cnil.fr/fr/plaintes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                CNIL
               </a>
               .
             </p>

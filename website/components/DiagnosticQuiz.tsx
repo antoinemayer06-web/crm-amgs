@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Calendar, Check, Loader2 } from "lucide-react";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import { buttonHover, fadeInUp } from "@/lib/animations";
 import { CALENDLY_URL } from "@/lib/links";
 import { trackEvent } from "@/lib/track";
@@ -73,6 +74,7 @@ export default function DiagnosticQuiz() {
   const [answers, setAnswers] = useState<Answers>({});
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [firstName, setFirstName] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const totalQuestions = QUIZ_QUESTIONS.length;
   const currentQuestion = QUIZ_QUESTIONS[questionIndex];
@@ -119,6 +121,7 @@ export default function DiagnosticQuiz() {
           honeypot: data.get("company"),
           reponses: readableAnswers(answers),
           score: computeScore(answers),
+          turnstileToken: turnstileToken || undefined,
         }),
       });
       const json = await res.json();
@@ -155,6 +158,7 @@ export default function DiagnosticQuiz() {
         placeholder="Téléphone (optionnel)"
         className={inputClasses}
       />
+      <TurnstileWidget onToken={setTurnstileToken} />
       <motion.button
         type="submit"
         disabled={formStatus === "submitting"}
@@ -164,6 +168,15 @@ export default function DiagnosticQuiz() {
         {formStatus === "submitting" && <Loader2 className="h-4 w-4 animate-spin" />}
         Consulter mon diagnostic
       </motion.button>
+      <p className="text-center text-xs text-muted">
+        Ces informations servent uniquement à vous envoyer votre
+        diagnostic personnalisé et à vous recontacter si vous le
+        souhaitez.{" "}
+        <Link href="/politique-de-confidentialite" className="underline">
+          En savoir plus
+        </Link>
+        .
+      </p>
       {formStatus === "error" && (
         <p className="text-center text-sm text-red-600">
           Une erreur est survenue. Réessayez, ou{" "}

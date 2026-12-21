@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import ConsentBanner from "@/components/ConsentBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -76,6 +77,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppFloat />
+        <ConsentBanner />
       </body>
     </html>
   );

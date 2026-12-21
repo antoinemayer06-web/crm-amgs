@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 // Seul chemin de sortie pour le quiz /diagnostic : appelé une fois, au
 // clic sur le bouton final du formulaire (nom/email/téléphone) affiché
@@ -9,6 +11,7 @@ import { NextResponse } from "next/server";
 // le CRM (leads-quiz) qui envoie l'email admin de son côté.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
 interface QuizSubmitBody {
   nom?: string;
@@ -17,9 +20,15 @@ interface QuizSubmitBody {
   honeypot?: string;
   score?: number;
   reponses?: { question: string; answer: string }[];
+  turnstileToken?: string;
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (isRateLimited(`quiz-submit:${ip}`, RATE_LIMIT)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
   let body: QuizSubmitBody;
   try {
     body = await request.json();
@@ -29,6 +38,10 @@ export async function POST(request: Request) {
 
   if (body.honeypot) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (!(await verifyTurnstile(body.turnstileToken))) {
+    return NextResponse.json({ ok: false, error: "turnstile_failed" }, { status: 400 });
   }
 
   const email = body.email?.trim() ?? "";

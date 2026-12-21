@@ -1,8 +1,8 @@
 "use client";
 
-import Script from "next/script";
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 import DiagnosticCta from "@/components/DiagnosticCta";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/icons";
 import { buttonHover, fadeInUp, staggerContainer } from "@/lib/animations";
@@ -32,10 +32,7 @@ export default function Contact() {
               agenda — pas d&apos;aller-retour par email.
             </p>
             <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
-              <div
-                className="calendly-inline-widget h-[720px] w-full min-w-[280px] sm:h-[650px]"
-                data-url={`${CALENDLY_URL}?hide_gdpr_banner=1&background_color=17122b&text_color=ffffff&primary_color=6f5bc9`}
-              />
+              <CalendlyEmbed height="650px" />
             </div>
             <a
               href={CALENDLY_URL}
@@ -96,11 +93,6 @@ export default function Contact() {
           </motion.div>
         </motion.div>
       </div>
-
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-      />
     </section>
   );
 }

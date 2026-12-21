@@ -1,10 +1,16 @@
 "use client";
 
+import { getConsent } from "@/lib/consent";
+
 // Suivi anonyme des visites/clics pour le CRM (section "Site internet") :
 // relayé côté serveur par app/api/track (voir ce fichier pour la clé
 // d'API), jamais appelé directement depuis le navigateur vers Supabase.
 // Best-effort uniquement — une erreur ici ne doit jamais impacter le
 // visiteur.
+//
+// Soumis au consentement (lib/consent.ts) : tant que le visiteur n'a pas
+// explicitement accepté, aucun événement n'est envoyé et aucun
+// identifiant n'est créé — pas de dépôt silencieux avant le choix.
 
 const SESSION_KEY = "am-site-session-id";
 
@@ -31,6 +37,7 @@ export type SiteEventType =
 
 export function trackEvent(type: SiteEventType, page?: string) {
   if (typeof window === "undefined") return;
+  if (getConsent() !== "granted") return;
   try {
     const body = JSON.stringify({
       type,

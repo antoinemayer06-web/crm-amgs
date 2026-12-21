@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 // Relaie côté serveur les événements de suivi (page_view, clics
 // Calendly/email/LinkedIn/WhatsApp) vers l'Edge Function Supabase
@@ -6,12 +7,45 @@ import { NextResponse } from "next/server";
 // variable d'environnement serveur — jamais exposée au navigateur.
 // Répond toujours 200 : un échec de tracking ne doit jamais remonter
 // d'erreur visible au visiteur.
+
+// Mêmes valeurs que SiteEventType (lib/track.ts) — le serveur revalide
+// la forme du payload plutôt que de relayer tel quel n'importe quel
+// contenu reçu vers le CRM.
+const VALID_EVENT_TYPES = new Set([
+  "page_view",
+  "clic_calendly",
+  "clic_email",
+  "clic_linkedin",
+  "clic_whatsapp",
+]);
+const RATE_LIMIT = { limit: 60, windowMs: 60 * 1000 };
+
+interface TrackBody {
+  type?: string;
+  page?: string;
+  session_id?: string;
+}
+
 export async function POST(request: Request) {
-  let body: unknown;
+  const ip = getClientIp(request);
+  if (isRateLimited(`track:${ip}`, RATE_LIMIT)) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 200 });
+  }
+
+  let body: TrackBody;
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ ok: false }, { status: 200 });
+  }
+
+  if (
+    typeof body.type !== "string" ||
+    !VALID_EVENT_TYPES.has(body.type) ||
+    (body.page !== undefined && typeof body.page !== "string") ||
+    (body.session_id !== undefined && typeof body.session_id !== "string")
+  ) {
+    return NextResponse.json({ ok: false, error: "invalid_payload" }, { status: 200 });
   }
 
   const url = process.env.CRM_SITE_EVENEMENT_URL;
